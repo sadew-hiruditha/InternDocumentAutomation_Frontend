@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intern Document Automation | Ceylon Cold Stores</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #f5f5f7;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: #1d1d1f;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .apple-card {
+            background-color: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+        }
+
+        .tab-active {
+            border-bottom: 2px solid #1d1d1f;
+            color: #1d1d1f;
+            font-weight: 600;
+        }
+
+        .tab-inactive {
+            color: #86868b;
+        }
+
+        .tab-inactive:hover {
+            color: #1d1d1f;
+        }
+
+        .apple-input {
+            background-color: #f5f5f7;
+            border: 1px solid transparent;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .apple-input:focus {
+            background-color: #ffffff;
+            border-color: #0071e3;
+            box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.15);
+        }
+    </style>
+</head>
+
+<body class="flex flex-col items-center justify-center min-h-screen p-6">
+
+    <div class="w-full max-w-2xl apple-card rounded-3xl overflow-hidden">
+
+        <div class="p-8 text-center border-b border-gray-100">
+            <h1 class="text-2xl font-bold tracking-tight text-[#1d1d1f]">Intern Document Automation</h1>
+            <p class="text-xs text-[#86868b] mt-1.5 font-medium">Ceylon Cold Stores PLC — Document Generation Hub</p>
+        </div>
+
+        <div class="flex border-b border-gray-100 bg-[#fafafa]">
+            <button onclick="switchTab('single')" id="tab-single"
+                class="flex-1 py-4 text-sm tab-active transition-colors">Manual Entry</button>
+            <button onclick="switchTab('bulk')" id="tab-bulk"
+                class="flex-1 py-4 text-sm tab-inactive transition-colors">Bulk Excel Upload</button>
+        </div>
+
+        <div class="p-8">
+            <div id="section-single" class="block">
+                <p class="text-xs text-[#86868b] mb-6 text-center">Fill in the intern details below to auto-generate the
+                    Offer Letter and NDA packages.</p>
+
+                <form id="singleForm" class="space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="md:col-span-2">
+                            <label
+                                class="block text-[11px] font-semibold text-[#86868b] uppercase tracking-wider mb-1.5">Full
+                                Name</label>
+                            <input type="text" id="fullName" required
+                                class="w-full px-4 py-2.5 apple-input rounded-xl text-sm text-[#1d1d1f] placeholder-gray-400 focus:outline-none"
+                                placeholder="e.g. Tashen Chamika Maddumabandara">
+                        </div>
+                        <div>
+                            <label
+                                class="block text-[11px] font-semibold text-[#86868b] uppercase tracking-wider mb-1.5">Name
+                                with Initials</label>
+                            <input type="text" id="nameWithInitials" required
+                                class="w-full px-4 py-2.5 apple-input rounded-xl text-sm text-[#1d1d1f] placeholder-gray-400 focus:outline-none"
+                                placeholder="e.g. T.C. Maddumabandara">
+                        </div>
+                        <div>
+                            <label
+                                class="block text-[11px] font-semibold text-[#86868b] uppercase tracking-wider mb-1.5">Welcome
+                                Name</label>
+                            <input type="text" id="welcomeName" required
+                                class="w-full px-4 py-2.5 apple-input rounded-xl text-sm text-[#1d1d1f] placeholder-gray-400 focus:outline-none"
+                                placeholder="e.g. Tashen">
+                        </div>
+                        <div>
+                            <label
+                                class="block text-[11px] font-semibold text-[#86868b] uppercase tracking-wider mb-1.5">NIC
+                                Number</label>
+                            <input type="text" id="nic" required
+                                class="w-full px-4 py-2.5 apple-input rounded-xl text-sm text-[#1d1d1f] placeholder-gray-400 focus:outline-none"
+                                placeholder="e.g. 200128801806">
+                        </div>
+                        <div>
+                            <label
+                                class="block text-[11px] font-semibold text-[#86868b] uppercase tracking-wider mb-1.5">Telephone
+                                Number</label>
+                            <input type="text" id="telephoneNumber" required
+                                class="w-full px-4 py-2.5 apple-input rounded-xl text-sm text-[#1d1d1f] placeholder-gray-400 focus:outline-none"
+                                placeholder="e.g. 0712345678">
+                        </div>
+                        <div>
+                            <label
+                                class="block text-[11px] font-semibold text-[#86868b] uppercase tracking-wider mb-1.5">Start
+                                Date</label>
+                            <input type="text" id="startDate" required
+                                class="w-full px-4 py-2.5 apple-input rounded-xl text-sm text-[#1d1d1f] placeholder-gray-400 focus:outline-none"
+                                placeholder="YYYY-MM-DD (e.g., 2026-03-11)">
+                        </div>
+                        <div>
+                            <label
+                                class="block text-[11px] font-semibold text-[#86868b] uppercase tracking-wider mb-1.5">End
+                                Date</label>
+                            <input type="text" id="endDate" required
+                                class="w-full px-4 py-2.5 apple-input rounded-xl text-sm text-[#1d1d1f] placeholder-gray-400 focus:outline-none"
+                                placeholder="YYYY-MM-DD (e.g., 2026-09-10)">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label
+                                class="block text-[11px] font-semibold text-[#86868b] uppercase tracking-wider mb-1.5">Home
+                                Address (Multi-line / Letter block style)</label>
+                            <textarea id="homeAddress" required rows="2"
+                                class="w-full px-4 py-2.5 apple-input rounded-xl text-sm text-[#1d1d1f] placeholder-gray-400 focus:outline-none resize-none"
+                                placeholder="No. 140B, Suwasewa Mawatha,&#10;Mahaheenatiyangala,&#10;Kalutara."></textarea>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label
+                                class="block text-[11px] font-semibold text-[#86868b] uppercase tracking-wider mb-1.5">Line
+                                Address (Single line for Agreement)</label>
+                            <input type="text" id="lineAddress" required
+                                class="w-full px-4 py-2.5 apple-input rounded-xl text-sm text-[#1d1d1f] placeholder-gray-400 focus:outline-none"
+                                placeholder="e.g. No. 140B, Suwasewa Mawatha, Mahaheenatiyangala, Kalutara">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label
+                                class="block text-[11px] font-semibold text-[#86868b] uppercase tracking-wider mb-1.5">Department</label>
+                            <input type="text" id="department" required
+                                class="w-full px-4 py-2.5 apple-input rounded-xl text-sm text-[#1d1d1f] placeholder-gray-400 focus:outline-none"
+                                placeholder="e.g. Human Resources Department">
+                        </div>
+                        <div>
+                            <label
+                                class="block text-[11px] font-semibold text-[#86868b] uppercase tracking-wider mb-1.5">Supervisor
+                                Name</label>
+                            <input type="text" id="supervisorName" required
+                                class="w-full px-4 py-2.5 apple-input rounded-xl text-sm text-[#1d1d1f] placeholder-gray-400 focus:outline-none"
+                                placeholder="e.g. Hasantha Wickramasinghe">
+                        </div>
+                        <div>
+                            <label
+                                class="block text-[11px] font-semibold text-[#86868b] uppercase tracking-wider mb-1.5">Supervisor
+                                Designation</label>
+                            <input type="text" id="supervisorDesignation" required
+                                class="w-full px-4 py-2.5 apple-input rounded-xl text-sm text-[#1d1d1f] placeholder-gray-400 focus:outline-none"
+                                placeholder="e.g. Assistant Manager – Human Resource">
+                        </div>
+                    </div>
+
+                    <button type="submit" id="singleSubmitBtn"
+                        class="w-full bg-[#1d1d1f] hover:bg-[#2d2d2f] text-white font-medium py-3.5 rounded-xl text-sm transition transform active:scale-[0.99] mt-6 shadow-sm duration-200">
+                        Generate Documents
+                    </button>
+                </form>
+            </div>
+
+            <div id="section-bulk" class="hidden">
+                <p class="text-xs text-[#86868b] mb-6 text-center">Drag and drop your <b>.xlsx</b> or <b>.xls</b>
+                    spreadsheet containing columns corresponding to the 12 fields.</p>
+
+                <form id="bulkForm" class="space-y-6">
+                    <div class="flex items-center justify-center w-full">
+                        <label for="excelFile" id="dropZone"
+                            class="flex flex-col items-center justify-center w-full h-52 border border-dashed border-[#d2d2d7] hover:border-[#86868b] rounded-2xl cursor-pointer bg-[#fafafa] transition duration-200">
+                            <div class="flex flex-col items-center justify-center pt-5 pb-6 pointer-events-none">
+                                <svg class="w-10 h-10 mb-3.5 text-[#86868b]" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12">
+                                    </path>
+                                </svg>
+                                <p class="mb-2 text-sm text-[#1d1d1f]"><span class="font-semibold text-black">Click to
+                                        upload</span> or drag and drop</p>
+                                <p class="text-xs text-[#86868b]">Excel files (.xlsx, .xls) only</p>
+                                <p id="fileName"
+                                    class="text-sm text-[#0071e3] font-medium mt-4 bg-[#0071e3]/5 px-4 py-1.5 rounded-full border border-[#0071e3]/10 hidden">
+                                </p>
+                            </div>
+                            <input id="excelFile" type="file" accept=".xlsx, .xls" class="hidden" required />
+                        </label>
+                    </div>
+
+                    <button type="submit" id="bulkSubmitBtn"
+                        class="w-full bg-[#1d1d1f] hover:bg-[#2d2d2f] text-white font-medium py-3.5 rounded-xl text-sm transition transform active:scale-[0.99] shadow-sm duration-200">
+                        Generate Bulk ZIP
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = "https://sadew12-intern-document-automation.hf.space";
+
+        function switchTab(tab) {
+            document.getElementById('section-single').classList.toggle('hidden', tab !== 'single');
+            document.getElementById('section-bulk').classList.toggle('hidden', tab !== 'bulk');
+
+            document.getElementById('tab-single').className = `flex-1 py-4 text-sm transition-colors ${tab === 'single' ? 'tab-active' : 'tab-inactive'}`;
+            document.getElementById('tab-bulk').className = `flex-1 py-4 text-sm transition-colors ${tab === 'bulk' ? 'tab-active' : 'tab-inactive'}`;
+        }
+
+        // Drag & Drop
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('excelFile');
+        const fileNameDisplay = document.getElementById('fileName');
+
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) { e.preventDefault(); e.stopPropagation(); }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => dropZone.classList.add('border-[#86868b]', 'bg-[#f5f5f7]'), false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => dropZone.classList.remove('border-[#86868b]', 'bg-[#f5f5f7]'), false);
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            const files = e.dataTransfer.files;
+            if (files.length) {
+                fileInput.files = files;
+                updateFileName();
+            }
+        });
+
+        fileInput.addEventListener('change', updateFileName);
+
+        function updateFileName() {
+            if (fileInput.files.length > 0) {
+                fileNameDisplay.textContent = fileInput.files[0].name;
+                fileNameDisplay.classList.remove('hidden');
+            }
+        }
+
+        // Handle Download
+        async function handleDownload(response, defaultFilename) {
+            if (!response.ok) {
+                const err = await response.json().catch(() => ({}));
+                throw new Error(err.detail || "Server error occurred");
+            }
+            const blob = await response.blob();
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = defaultFilename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        }
+
+        // Single Generate Submit
+        document.getElementById('singleForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('singleSubmitBtn');
+            const originalText = btn.innerText;
+            btn.innerText = "Generating Package..."; btn.disabled = true;
+
+            const payload = {
+                name_with_initials: document.getElementById('nameWithInitials').value,
+                full_name: document.getElementById('fullName').value,
+                home_address: document.getElementById('homeAddress').value,
+                welcome_name: document.getElementById('welcomeName').value,
+                start_date: document.getElementById('startDate').value,
+                end_date: document.getElementById('endDate').value,
+                nic: document.getElementById('nic').value,
+                department: document.getElementById('department').value,
+                telephone_number: document.getElementById('telephoneNumber').value,
+                supervisor_name: document.getElementById('supervisorName').value,
+                supervisor_designation: document.getElementById('supervisorDesignation').value,
+                line_address: document.getElementById('lineAddress').value
+            };
+
+            try {
+                const response = await fetch(`${API_URL}/generate`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                await handleDownload(response, `Intern_Docs_${payload.full_name.replace(/\s+/g, '_')}.zip`);
+            } catch (error) {
+                alert("Generation Error: " + error.message);
+            } finally {
+                btn.innerText = originalText; btn.disabled = false;
+            }
+        });
+
+        // Bulk Generate Submit
+        document.getElementById('bulkForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (fileInput.files.length === 0) return alert("Please select or drop an Excel spreadsheet!");
+
+            const btn = document.getElementById('bulkSubmitBtn');
+            const originalText = btn.innerText;
+            btn.innerText = "Processing Bulk ZIP..."; btn.disabled = true;
+
+            const formData = new FormData();
+            formData.append("file", fileInput.files[0]);
+
+            try {
+                const response = await fetch(`${API_URL}/generate-bulk`, { method: 'POST', body: formData });
+                await handleDownload(response, `Bulk_Intern_Docs.zip`);
+            } catch (error) {
+                alert("Bulk Process Error: " + error.message);
+            } finally {
+                btn.innerText = originalText; btn.disabled = false;
+                fileInput.value = "";
+                fileNameDisplay.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+
+</html>
